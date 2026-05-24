@@ -14,8 +14,19 @@ public class GlobalExceptionHandler {
     public ResponseEntity<SunatResponse> handleSunatSoapFault(SunatSoapFaultException ex) {
         SunatResponse response = new SunatResponse();
         response.setSuccess(false);
-        response.setMessage("Error devuelto por SUNAT (SOAP Fault): " + ex.getFormattedMessage());
+        
+        String code = ex.getCode();
+        String string = ex.getFaultString();
+        String detail = ex.getDetailMessage();
+        String message = (detail != null && !detail.isEmpty()) ? detail : string;
+        
+        response.setCode(code);
+        response.setString(string);
+        response.setDetail(detail);
+        response.setXml(ex.getRawXml());
         response.setErrorXml(ex.getRawXml());
+        response.setMessage("Error devuelto por SUNAT (SOAP Fault): " + message);
+        
         return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 

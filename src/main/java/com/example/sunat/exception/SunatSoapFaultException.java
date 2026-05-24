@@ -32,18 +32,31 @@ public class SunatSoapFaultException extends RuntimeException {
         return faultString;
     }
 
+    public String getCode() {
+        if (faultCode == null) return null;
+        String cleanCode = faultCode;
+        if (cleanCode.contains("}")) {
+            cleanCode = cleanCode.substring(cleanCode.indexOf("}") + 1);
+        }
+        if (cleanCode.contains(":")) {
+            cleanCode = cleanCode.substring(cleanCode.indexOf(":") + 1);
+        }
+        if ("Client".equalsIgnoreCase(cleanCode) || "Server".equalsIgnoreCase(cleanCode)) {
+            if (faultString != null && faultString.matches("\\d+")) {
+                return faultString;
+            }
+        }
+        return cleanCode;
+    }
+
+    public String getDetailMessage() {
+        return extractDetailMessage(rawXml);
+    }
+
     public String getFormattedMessage() {
         StringBuilder sb = new StringBuilder();
-        if (faultCode != null) {
-            String code = faultCode;
-            // Clean QName namespace if present: {http://...}Client -> Client
-            if (code.contains("}")) {
-                code = code.substring(code.indexOf("}") + 1);
-            }
-            // Clean XML namespace prefix: ns0:0103 -> 0103
-            if (code.contains(":")) {
-                code = code.substring(code.indexOf(":") + 1);
-            }
+        String code = getCode();
+        if (code != null) {
             sb.append(code);
         } else {
             sb.append("SOAP-ERROR");
@@ -53,7 +66,7 @@ public class SunatSoapFaultException extends RuntimeException {
             sb.append(" - ").append(faultString);
         }
         
-        String detailMessage = extractDetailMessage(rawXml);
+        String detailMessage = getDetailMessage();
         if (detailMessage != null && !detailMessage.isEmpty()) {
             sb.append(" - ").append(detailMessage);
         }

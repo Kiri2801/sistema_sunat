@@ -13,6 +13,10 @@ public class SunatResponse {
     private String cdrCode;
     private String cdrMessage;
     private java.util.List<String> cdrNotes;
+    private String code;
+    private String string;
+    private String detail;
+    private String xml;
 
     public SunatResponse() {
     }
@@ -84,5 +88,37 @@ public class SunatResponse {
 
     public void setCdrNotes(java.util.List<String> cdrNotes) {
         this.cdrNotes = cdrNotes;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getString() {
+        return string;
+    }
+
+    public void setString(String string) {
+        this.string = string;
+    }
+
+    public String getDetail() {
+        return detail;
+    }
+
+    public void setDetail(String detail) {
+        this.detail = detail;
+    }
+
+    public String getXml() {
+        return xml;
+    }
+
+    public void setXml(String xml) {
+        this.xml = xml;
     }
 }
