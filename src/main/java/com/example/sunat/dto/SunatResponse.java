@@ -10,6 +10,8 @@ public class SunatResponse {
     private String cdrFileB64;
     private String errorXml;
     private String ticket;
+    private String cdrCode;
+    private String cdrMessage;
 
     public SunatResponse() {
     }
@@ -57,5 +59,21 @@ public class SunatResponse {
 
     public void setTicket(String ticket) {
         this.ticket = ticket;
+    }
+
+    public String getCdrCode() {
+        return cdrCode;
+    }
+
+    public void setCdrCode(String cdrCode) {
+        this.cdrCode = cdrCode;
+    }
+
+    public String getCdrMessage() {
+        return cdrMessage;
+    }
+
+    public void setCdrMessage(String cdrMessage) {
+        this.cdrMessage = cdrMessage;
     }
 }

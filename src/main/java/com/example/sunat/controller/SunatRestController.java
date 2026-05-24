@@ -50,6 +50,8 @@ public class SunatRestController {
             response.setCdrFileB64(Base64.getEncoder().encodeToString(cdrBytes));
             CdrParser.CdrInfo cdrInfo = CdrParser.parseCdr(cdrBytes);
             if (cdrInfo != null) {
+                response.setCdrCode(cdrInfo.getCode());
+                response.setCdrMessage(cdrInfo.getDescription());
                 response.setMessage("Comprobante aceptado - Código: " + cdrInfo.getCode() + " - " + cdrInfo.getDescription());
             }
         }
@@ -120,6 +122,8 @@ public class SunatRestController {
                 response.setCdrFileB64(Base64.getEncoder().encodeToString(cdrBytes));
                 CdrParser.CdrInfo cdrInfo = CdrParser.parseCdr(cdrBytes);
                 if (cdrInfo != null) {
+                    response.setCdrCode(cdrInfo.getCode());
+                    response.setCdrMessage(cdrInfo.getDescription());
                     response.setMessage("Ticket procesado - Estado: " + clientResponse.getStatus().getStatusCode() + 
                             " - CDR Código: " + cdrInfo.getCode() + " - " + cdrInfo.getDescription());
                 }
@@ -160,6 +164,8 @@ public class SunatRestController {
                 response.setCdrFileB64(Base64.getEncoder().encodeToString(cdrBytes));
                 CdrParser.CdrInfo cdrInfo = CdrParser.parseCdr(cdrBytes);
                 if (cdrInfo != null) {
+                    response.setCdrCode(cdrInfo.getCode());
+                    response.setCdrMessage(cdrInfo.getDescription());
                     response.setMessage("Consulta CDR exitosa - Estado: " + clientResponse.getStatusCdr().getStatusCode() + 
                             " - " + clientResponse.getStatusCdr().getStatusMessage() + 
                             " - CDR Código: " + cdrInfo.getCode() + " - " + cdrInfo.getDescription());
