@@ -52,6 +52,9 @@ public class SunatRestController {
             if (cdrInfo != null) {
                 response.setCdrCode(cdrInfo.getCode());
                 response.setCdrMessage(cdrInfo.getDescription());
+                if (cdrInfo.getNotes() != null && !cdrInfo.getNotes().isEmpty()) {
+                    response.setCdrNotes(cdrInfo.getNotes());
+                }
                 response.setMessage("Comprobante aceptado - Código: " + cdrInfo.getCode() + " - " + cdrInfo.getDescription());
             }
         }
@@ -124,6 +127,9 @@ public class SunatRestController {
                 if (cdrInfo != null) {
                     response.setCdrCode(cdrInfo.getCode());
                     response.setCdrMessage(cdrInfo.getDescription());
+                    if (cdrInfo.getNotes() != null && !cdrInfo.getNotes().isEmpty()) {
+                        response.setCdrNotes(cdrInfo.getNotes());
+                    }
                     response.setMessage("Ticket procesado - Estado: " + clientResponse.getStatus().getStatusCode() + 
                             " - CDR Código: " + cdrInfo.getCode() + " - " + cdrInfo.getDescription());
                 }
@@ -162,14 +168,17 @@ public class SunatRestController {
             if (clientResponse.getStatusCdr().getContent() != null) {
                 byte[] cdrBytes = clientResponse.getStatusCdr().getContent();
                 response.setCdrFileB64(Base64.getEncoder().encodeToString(cdrBytes));
-                CdrParser.CdrInfo cdrInfo = CdrParser.parseCdr(cdrBytes);
-                if (cdrInfo != null) {
-                    response.setCdrCode(cdrInfo.getCode());
-                    response.setCdrMessage(cdrInfo.getDescription());
-                    response.setMessage("Consulta CDR exitosa - Estado: " + clientResponse.getStatusCdr().getStatusCode() + 
-                            " - " + clientResponse.getStatusCdr().getStatusMessage() + 
-                            " - CDR Código: " + cdrInfo.getCode() + " - " + cdrInfo.getDescription());
-                }
+                 CdrParser.CdrInfo cdrInfo = CdrParser.parseCdr(cdrBytes);
+                 if (cdrInfo != null) {
+                     response.setCdrCode(cdrInfo.getCode());
+                     response.setCdrMessage(cdrInfo.getDescription());
+                     if (cdrInfo.getNotes() != null && !cdrInfo.getNotes().isEmpty()) {
+                         response.setCdrNotes(cdrInfo.getNotes());
+                     }
+                     response.setMessage("Consulta CDR exitosa - Estado: " + clientResponse.getStatusCdr().getStatusCode() + 
+                             " - " + clientResponse.getStatusCdr().getStatusMessage() + 
+                             " - CDR Código: " + cdrInfo.getCode() + " - " + cdrInfo.getDescription());
+                 }
             }
         }
         return ResponseEntity.ok(response);

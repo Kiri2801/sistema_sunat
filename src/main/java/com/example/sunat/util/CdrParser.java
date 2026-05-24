@@ -4,6 +4,8 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
@@ -14,10 +16,12 @@ public class CdrParser {
     public static class CdrInfo {
         private final String code;
         private final String description;
+        private final List<String> notes;
 
-        public CdrInfo(String code, String description) {
+        public CdrInfo(String code, String description, List<String> notes) {
             this.code = code;
             this.description = description;
+            this.notes = notes;
         }
 
         public String getCode() {
@@ -27,13 +31,17 @@ public class CdrParser {
         public String getDescription() {
             return description;
         }
+
+        public List<String> getNotes() {
+            return notes;
+        }
     }
 
     /**
-     * Unzips the CDR ZIP bytes, extracts the UBL XML, and parses the ResponseCode and Description.
+     * Unzips the CDR ZIP bytes, extracts the UBL XML, and parses the ResponseCode, Description, and Notes.
      * 
      * @param zipBytes The raw ZIP bytes returned by SUNAT.
-     * @return CdrInfo containing code and description, or null if parsing fails.
+     * @return CdrInfo containing code, description, and notes, or null if parsing fails.
      */
     public static CdrInfo parseCdr(byte[] zipBytes) {
         if (zipBytes == null || zipBytes.length == 0) {
@@ -67,7 +75,15 @@ public class CdrParser {
                         description = descMatcher.group(1).trim();
                     }
                     
-                    return new CdrInfo(code, description);
+                    // Extract Notes using namespace-tolerant regex
+                    List<String> notes = new ArrayList<>();
+                    Pattern notePattern = Pattern.compile("<[^:>]*:?Note[^>]*>(.*?)</[^:>]*:?Note>", Pattern.DOTALL);
+                    Matcher noteMatcher = notePattern.matcher(xml);
+                    while (noteMatcher.find()) {
+                        notes.add(noteMatcher.group(1).trim());
+                    }
+                    
+                    return new CdrInfo(code, description, notes);
                 }
             }
         } catch (IOException e) {

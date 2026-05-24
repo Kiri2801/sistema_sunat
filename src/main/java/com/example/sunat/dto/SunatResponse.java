@@ -12,6 +12,7 @@ public class SunatResponse {
     private String ticket;
     private String cdrCode;
     private String cdrMessage;
+    private java.util.List<String> cdrNotes;
 
     public SunatResponse() {
     }
@@ -75,5 +76,13 @@ public class SunatResponse {
 
     public void setCdrMessage(String cdrMessage) {
         this.cdrMessage = cdrMessage;
+    }
+
+    public java.util.List<String> getCdrNotes() {
+        return cdrNotes;
+    }
+
+    public void setCdrNotes(java.util.List<String> cdrNotes) {
+        this.cdrNotes = cdrNotes;
     }
 }
